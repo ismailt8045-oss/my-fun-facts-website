@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fun Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1em;
+            font-weight: 300;
+        }
+
+        .fact-container {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fact-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(-100%, -100%) rotate(0deg); }
+            100% { transform: translate(100%, 100%) rotate(360deg); }
+        }
+
+        .fact-text {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+            animation: fadeInScale 0.6s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .fact-counter {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .fact-number {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .emoji {
+                font-size: 40px;
+            }
+
+            .fact-text {
+                font-size: 1.1em;
+            }
+
+            .fact-container {
+                padding: 20px;
+                min-height: 120px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="emoji">🧠</div>
+            <h1>Random Fun Facts</h1>
+            <p class="subtitle">Click the button to discover amazing facts!</p>
+        </div>
+
+        <div class="fact-container">
+            <p class="fact-text" id="factText">Click "New Fact" to get started!</p>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="showNewFact()">✨ New Fact</button>
+            <button class="btn-secondary" onclick="copyFact()">📋 Copy</button>
+        </div>
+
+        <p class="fact-counter">Fact <span class="fact-number" id="factNumber">0</span> of <span class="fact-number" id="totalFacts">0</span></p>
+    </div>
+
+    <script>
+        const facts = [
+            "Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs that was still edible!",
+            "A group of flamingos is called a 'flamboyance'.",
+            "Octopuses have three hearts – two pump blood to the gills, while the third pumps it to the rest of the body.",
+            "The Blue Whale's tongue can weigh as much as an elephant.",
+            "Bananas are berries, but strawberries aren't!",
+            "A crocodile cannot stick its tongue out.",
+            "Polar bears have black skin under their white fur.",
+            "Carrots were originally purple, not orange.",
+            "The shortest war in history lasted only 38 minutes.",
+            "Cleopatra lived closer to the invention of the iPhone than to the building of the Great Pyramid.",
+            "A shrimp's heart is in its head.",
+            "Ketchup was once sold as medicine.",
+            "It's impossible for most people to lick their own elbow.",
+            "You cannot sneeze with your eyes open.",
+            "Popcorn is thousands of years old.",
+            "Sloths only defecate once a week.",
+            "Wombats produce cube-shaped poop.",
+            "A group of crows is called a 'murder'.",
+            "Penguins have knees, but you can't see them.",
+            "Seahorses are the only species where males get pregnant.",
+            "A day on Venus is longer than a year on Venus.",
+            "Diamonds rain on Jupiter and Saturn.",
+            "Russia has 11 time zones.",
+            "The Grand Canyon is the largest canyon in the world.",
+            "Butterflies taste with their feet.",
+            "A cockroach can live for a week without its head.",
+            "Cats have over 20 different vocal sounds.",
+            "Dogs can see in color, but not as vividly as humans.",
+            "The Eiffel Tower can be 15 cm taller during the summer due to thermal expansion.",
+            "A single bolt of lightning contains enough energy to toast 100,000 slices of bread."
+        ];
+
+        let currentFactIndex = -1;
+        let usedFacts = [];
+
+        function getRandomFact() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * facts.length);
+            } while (usedFacts.includes(randomIndex) && usedFacts.length < facts.length);
+
+            if (usedFacts.length === facts.length) {
+                usedFacts = [];
+            }
+
+            usedFacts.push(randomIndex);
+            currentFactIndex = randomIndex;
+            return facts[randomIndex];
+        }
+
+        function showNewFact() {
+            const fact = getRandomFact();
+            const factElement = document.getElementById('factText');
+            
+            // Trigger animation
+            factElement.style.animation = 'none';
+            setTimeout(() => {
+                factElement.textContent = fact;
+                factElement.style.animation = 'fadeInScale 0.6s ease-out';
+            }, 10);
+
+            // Update counter
+            document.getElementById('factNumber').textContent = usedFacts.length;
+            document.getElementById('totalFacts').textContent = facts.length;
+        }
+
+        function copyFact() {
+            const factText = document.getElementById('factText').textContent;
+            if (factText === 'Click "New Fact" to get started!') {
+                alert('Please click "New Fact" first to get a fact to copy!');
+                return;
+            }
+            
+            navigator.clipboard.writeText(factText).then(() => {
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            }).catch(() => {
+                alert('Failed to copy. Please try again.');
+            });
+        }
+
+        // Initialize with first fact on page load
+        window.addEventListener('load', () => {
+            showNewFact();
+        });
+    </script>
+</body>
+</html>
